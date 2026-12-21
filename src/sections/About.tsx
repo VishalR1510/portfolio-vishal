@@ -9,7 +9,7 @@ export function About() {
         <div className="portrait-placeholder" data-reveal>
           <img
             className="portrait-image"
-            src="/vishal_passport_size_photo.png"
+            src="/vishal_picture.jpeg"
             alt="Portrait of Vishal R."
             loading="lazy"
             data-parallax
