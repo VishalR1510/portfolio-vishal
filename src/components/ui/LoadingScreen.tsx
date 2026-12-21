@@ -8,7 +8,7 @@ export function LoadingScreen() {
     const timer = window.setTimeout(() => {
       setVisible(false)
       sessionStorage.setItem('portfolio-loaded', '1')
-    }, 650)
+    }, 5000)
     return () => window.clearTimeout(timer)
   }, [visible])
 
