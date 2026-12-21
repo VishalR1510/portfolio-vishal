@@ -10,14 +10,13 @@ function ProjectPresentation({ project, index }: { project: Project; index: numb
         <span>{project.category}</span>
       </div>
       <div className="project-media" data-cursor>
-        <div className="project-placeholder" data-parallax>
-          <div className="project-placeholder-grid" />
-          <span className="project-placeholder-mark">{project.number}</span>
-          <div className="project-placeholder-label">
-            <span>Image placeholder</span>
-            <strong>{project.title}</strong>
-          </div>
-        </div>
+        <img
+          className="project-placeholder"
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+          data-parallax
+        />
       </div>
       <div className="project-copy">
         <h3>{project.title}</h3>

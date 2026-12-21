@@ -9,10 +9,10 @@ export const projects: Project[] = [
     category: 'Applied AI / Document Systems',
     description: 'A structured approach to searching, understanding and navigating complex legal documents.',
     stack: ['Python', 'NLP', 'React', 'PostgreSQL'],
-    image: '/project-placeholder.svg',
+    image: '/legal_document.png',
     imageAlt: 'Placeholder cover for Legal Document Intelligence System',
-    github: 'https://github.com/placeholder/legal-document-intelligence',
-    live: 'https://example.com',
+    github: 'https://github.com/VishalR1510/legal-document-frontend',
+    live: 'https://legal-document-frontend-gamma.vercel.app',
     caseStudy: '#legal-document-intelligence',
     details: {
       overview: 'A mock case study for an intelligent legal document workspace.',

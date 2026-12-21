@@ -15,7 +15,7 @@ export function LoadingScreen() {
   if (!visible) return null
   return (
     <div className="loading-screen" aria-label="Loading portfolio">
-      <div className="loading-mark">V/R.</div>
+      <img className="loading-mark" src="/vlogo.svg" alt="Vishal R logo" />
       <div className="loading-track"><span /></div>
       <div className="loading-meta"><span>Portfolio / 2026</span><span>Initializing</span></div>
     </div>

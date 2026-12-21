@@ -8,7 +8,7 @@ export function Hero() {
       <div className="hero-grid">
         <div className="hero-identity" data-reveal>
           <span className="section-index">/ 01</span>
-          <div className="identity-name">{profile.mark}</div>
+          <img className="identity-logo" src="/vlogo.svg" alt="Vishal R logo" />
           <p>{profile.location} · {profile.timezone}</p>
         </div>
         <div className="hero-main">

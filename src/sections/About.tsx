@@ -7,9 +7,13 @@ export function About() {
       </header>
       <div className="about-grid">
         <div className="portrait-placeholder" data-reveal>
-          <div className="portrait-grid" data-parallax />
-          <span>Portrait placeholder</span>
-          <strong>V/R.</strong>
+          <img
+            className="portrait-image"
+            src="/vishal_passport_size_photo.png"
+            alt="Portrait of Vishal R."
+            loading="lazy"
+            data-parallax
+          />
         </div>
         <div className="about-copy" data-reveal>
           <p className="about-lead">I’m drawn to software that makes complex systems understandable.</p>

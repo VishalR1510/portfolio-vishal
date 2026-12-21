@@ -34,7 +34,9 @@ export function Navbar() {
 
   return (
     <header className={`navbar ${compact ? 'navbar--compact' : ''}`}>
-      <button className="brand" onClick={() => goTo('home')} aria-label="Go to home">V/R.</button>
+      <button className="brand" onClick={() => goTo('home')} aria-label="Go to home">
+        <img src="/vlogo.svg" alt="" />
+      </button>
       <nav className={open ? 'nav-links nav-links--open' : 'nav-links'} aria-label="Primary navigation">
         {navigation.map((item) => (
           <button
