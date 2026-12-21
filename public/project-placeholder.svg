@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#191C23"/>
+  <g stroke="#30343D" stroke-width="2">
+    <path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600"/>
+    <path d="M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <rect x="120" y="120" width="1360" height="760" fill="none" stroke="#3985FF" stroke-width="3"/>
+  <text x="800" y="470" fill="#F2F2EF" font-family="Arial" font-size="72" text-anchor="middle">PROJECT SCREENSHOT</text>
+  <text x="800" y="545" fill="#9297A1" font-family="monospace" font-size="28" text-anchor="middle">PLACEHOLDER / REPLACE WITH VERIFIED IMAGE</text>
+</svg>

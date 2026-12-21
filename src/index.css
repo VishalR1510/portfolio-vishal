@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --obsidian: #111318;
+  --chalk: #F2F2EF;
+  --blue: #3985FF;
+  --surface: #191C23;
+  --border: #30343D;
+  --muted: #9297A1;
+  --font-sans: 'Archivo', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  font-family: var(--font-sans);
+  color: var(--chalk);
+  background: var(--obsidian);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--obsidian); }
+button, a { color: inherit; font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+::selection { background: var(--blue); color: var(--obsidian); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
