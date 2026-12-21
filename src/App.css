@@ -21,7 +21,8 @@
 }
 .back-to-top { position: fixed; z-index: 90; right: 24px; bottom: 24px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s ease; }
 .back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-.loading-screen { position: fixed; z-index: 2000; inset: 0; display: grid; place-content: center; background: var(--obsidian); }
+.loading-screen { position: fixed; z-index: 2000; inset: 0; display: grid; place-content: center; background: var(--obsidian); transition: transform .85s cubic-bezier(.76,0,.24,1); will-change: transform; }
+.loading-screen.is-exiting { transform: translate3d(0,-100%,0); pointer-events: none; }
 .loading-mark { width: clamp(112px,18vw,220px); height: clamp(112px,18vw,220px); object-fit: contain; }
 .loading-track { width: min(280px,70vw); height: 1px; margin-top: 32px; background: var(--border); overflow: hidden; }
 .loading-track span { display:block; width:100%; height:100%; background:var(--blue); transform-origin:left; animation:loadTrack 5s linear forwards; }
