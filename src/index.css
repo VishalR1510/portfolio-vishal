@@ -20,6 +20,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html.lenis { scroll-behavior: auto; }
 body { margin: 0; min-width: 320px; background: var(--obsidian); }
 button, a { color: inherit; font: inherit; }
 button { cursor: pointer; }

@@ -3,7 +3,7 @@ export function About() {
     <section id="about" className="about section-shell">
       <header className="section-header section-header--inline" data-reveal>
         <span className="section-index">/ 06</span>
-        <h2>About &<br />Current Focus</h2>
+        <h2>About &<br /> Current Focus</h2>
       </header>
       <div className="about-grid">
         <div className="portrait-placeholder" data-reveal>
