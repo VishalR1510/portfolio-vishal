@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -13,38 +12,20 @@ export function EngineeringNotes() {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLSpanElement>(null)
-  const hoverCloseTimerRef = useRef<number | null>(null)
-  const scrollLockProgressRef = useRef<number | null>(null)
-  const scrollTriggerRef = useRef<ScrollTrigger | null>(null)
 
   const [activeIndex, setActiveIndex] = useState(0)
-  const [hoveredNumber, setHoveredNumber] = useState<string | null>(null)
   const [selectedNumber, setSelectedNumber] = useState<string | null>(null)
 
-  const expandedNumber = selectedNumber ?? hoveredNumber
-  const expandedNote: Note | undefined = expandedNumber
-    ? notes.find((note) => note.number === expandedNumber)
+  const expandedNote: Note | undefined = selectedNumber
+    ? notes.find((note) => note.number === selectedNumber)
     : undefined
 
-  const clearHoverTimer = useCallback(() => {
-    if (hoverCloseTimerRef.current !== null) {
-      window.clearTimeout(hoverCloseTimerRef.current)
-      hoverCloseTimerRef.current = null
-    }
+  const closeExpanded = useCallback(() => {
+    setSelectedNumber(null)
   }, [])
 
-  const closeExpanded = useCallback(() => {
-    clearHoverTimer()
-    setHoveredNumber(null)
-    setSelectedNumber(null)
-  }, [clearHoverTimer])
-
   useEffect(() => {
-    return () => clearHoverTimer()
-  }, [clearHoverTimer])
-
-  useEffect(() => {
-    if (!expandedNumber) return
+    if (!selectedNumber) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         closeExpanded()
@@ -52,7 +33,7 @@ export function EngineeringNotes() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [expandedNumber, closeExpanded])
+  }, [selectedNumber, closeExpanded])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -95,21 +76,9 @@ export function EngineeringNotes() {
               Math.max(0, Math.round(self.progress * (notes.length - 1))),
             )
             setActiveIndex((current) => (current === nextIndex ? current : nextIndex))
-
-            // Dismiss transient hover preview if the user scrolls horizontally through the track.
-            if (
-              scrollLockProgressRef.current !== null &&
-              Math.abs(self.progress - scrollLockProgressRef.current) > 0.015
-            ) {
-              scrollLockProgressRef.current = null
-              clearHoverTimer()
-              setHoveredNumber(null)
-            }
           },
         },
       })
-
-      scrollTriggerRef.current = tween.scrollTrigger ?? null
 
       const resizeObserver = new ResizeObserver(() => {
         ScrollTrigger.refresh()
@@ -128,7 +97,6 @@ export function EngineeringNotes() {
       return () => {
         cancelled = true
         resizeObserver.disconnect()
-        scrollTriggerRef.current = null
         tween.scrollTrigger?.kill()
         tween.kill()
         gsap.set(track, { clearProps: 'transform' })
@@ -139,52 +107,9 @@ export function EngineeringNotes() {
     })
 
     return () => media.revert()
-  }, [clearHoverTimer])
+  }, [])
 
-  const handleCardPointerEnter = (number: string, pointerType: string) => {
-    if (pointerType !== 'mouse' || selectedNumber) return
-    clearHoverTimer()
-    setHoveredNumber(number)
-    // Snapshot current horizontal progress so tiny jitter doesn't dismiss immediately.
-    scrollLockProgressRef.current = scrollTriggerRef.current ? scrollTriggerRef.current.progress : null
-  }
-
-  const handleCardPointerLeave = (pointerType: string) => {
-    if (pointerType !== 'mouse' || selectedNumber) return
-    clearHoverTimer()
-    hoverCloseTimerRef.current = window.setTimeout(() => {
-      setHoveredNumber(null)
-      scrollLockProgressRef.current = null
-    }, 90)
-  }
-
-  const handleOverlayPointerEnter = (pointerType: string) => {
-    if (pointerType !== 'mouse') return
-    clearHoverTimer()
-  }
-
-  const handleOverlayPointerLeave = (pointerType: string) => {
-    if (pointerType !== 'mouse' || selectedNumber) return
-    clearHoverTimer()
-    hoverCloseTimerRef.current = window.setTimeout(() => {
-      setHoveredNumber(null)
-      scrollLockProgressRef.current = null
-    }, 90)
-  }
-
-  const handleOverlayClick = (event: MouseEvent<HTMLElement>, number: string) => {
-    const target = event.target as HTMLElement
-    if (target.closest('a, button')) return
-    clearHoverTimer()
-    setHoveredNumber(null)
-    scrollLockProgressRef.current = null
-    setSelectedNumber(number)
-  }
-
-  const handleCardClick = (number: string) => {
-    clearHoverTimer()
-    setHoveredNumber(null)
-    scrollLockProgressRef.current = null
+  const handleCardToggle = (number: string) => {
     setSelectedNumber((current) => (current === number ? null : number))
   }
 
@@ -214,9 +139,7 @@ export function EngineeringNotes() {
                 type="button"
                 className={`note-panel${isExpanded ? ' is-expanded' : ''}`}
                 key={note.number}
-                onPointerEnter={(event) => handleCardPointerEnter(note.number, event.pointerType)}
-                onPointerLeave={(event) => handleCardPointerLeave(event.pointerType)}
-                onClick={() => handleCardClick(note.number)}
+                onClick={() => handleCardToggle(note.number)}
                 aria-expanded={isExpanded}
                 aria-controls={`note-expanded-${note.number}`}
               >
@@ -244,7 +167,7 @@ export function EngineeringNotes() {
       </div>
 
       <div className="notes-footer section-shell">
-        <span className="notes-hint">Scroll vertically to browse notes</span>
+        <span className="notes-hint">Scroll vertically to browse · Click or tap a note to expand</span>
         <div className="notes-progress" aria-hidden="true">
           <span className="notes-progress-bar" ref={progressBarRef} />
         </div>
@@ -268,9 +191,6 @@ export function EngineeringNotes() {
           role="dialog"
           aria-modal="false"
           aria-label={expandedNote.title}
-          onPointerEnter={(event) => handleOverlayPointerEnter(event.pointerType)}
-          onPointerLeave={(event) => handleOverlayPointerLeave(event.pointerType)}
-          onClick={(event) => handleOverlayClick(event, expandedNote.number)}
         >
           <div className="note-expanded-top">
             <div className="note-expanded-eyebrow">
