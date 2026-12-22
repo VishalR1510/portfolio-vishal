@@ -1,15 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-theme='dark'] {
   --obsidian: #111318;
   --chalk: #F2F2EF;
   --blue: #3985FF;
   --surface: #191C23;
   --border: #30343D;
   --muted: #9297A1;
+  --accent-fg: #111318;
+  --navbar-bg: rgba(17, 19, 24, 0.92);
+  --overlay-backdrop: rgba(17, 19, 24, 0.72);
+  --card-scrim: #111318;
+  --card-shadow: 0 -18px 48px -10px rgba(0, 0, 0, 0.55), 0 26px 64px -14px rgba(0, 0, 0, 0.5);
   --font-sans: 'Archivo', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
   font-family: var(--font-sans);
   color: var(--chalk);
   background: var(--obsidian);
@@ -18,14 +25,35 @@
   -webkit-font-smoothing: antialiased;
 }
 
+:root[data-theme='light'] {
+  --obsidian: #F4F4F0;
+  --chalk: #111318;
+  --blue: #1D63DC;
+  --surface: #E8E9E3;
+  --border: #C6C9D1;
+  --muted: #505664;
+  --accent-fg: #F4F4F0;
+  --navbar-bg: rgba(244, 244, 240, 0.92);
+  --overlay-backdrop: rgba(17, 19, 24, 0.42);
+  --card-scrim: #111318;
+  --card-shadow: 0 -16px 40px -12px rgba(17, 19, 24, 0.16), 0 22px 48px -14px rgba(17, 19, 24, 0.22);
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html.lenis { scroll-behavior: auto; }
-body { margin: 0; min-width: 320px; background: var(--obsidian); }
+body { margin: 0; min-width: 320px; background: var(--obsidian); color: var(--chalk); transition: background-color 0.25s ease, color 0.25s ease; }
 button, a { color: inherit; font: inherit; }
 button { cursor: pointer; }
 a { text-decoration: none; }
-::selection { background: var(--blue); color: var(--obsidian); }
+::selection { background: var(--blue); color: var(--accent-fg); }
+
+:root[data-theme='light'] .brand img,
+:root[data-theme='light'] .identity-logo,
+:root[data-theme='light'] .loading-mark {
+  filter: brightness(0) saturate(100%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

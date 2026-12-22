@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navigation } from '../../data/navigation'
+import { useTheme } from '../../hooks/useTheme'
 
 export function Navbar() {
   const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
   const [compact, setCompact] = useState(false)
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 80)
@@ -49,9 +51,20 @@ export function Navbar() {
           </button>
         ))}
       </nav>
-      <button className="menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Toggle navigation">
-        {open ? <X size={20} /> : <Menu size={20} />}
-      </button>
+      <div className="nav-actions">
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <button className="menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Toggle navigation">
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
     </header>
   )
 }

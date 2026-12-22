@@ -105,6 +105,9 @@ export function CustomCursor() {
         context.fillRect(0, 0, width, height)
       }
 
+      const isLight = document.documentElement.dataset.theme === 'light'
+      const dotRgb = isLight ? '80, 86, 100' : '146, 151, 161'
+
       for (let y = gridSpacing / 2; y < height; y += gridSpacing) {
         for (let x = gridSpacing / 2; x < width; x += gridSpacing) {
           const offsetX = x - current.x
@@ -117,7 +120,7 @@ export function CustomCursor() {
 
           context.beginPath()
           context.arc(pointX, pointY, 0.7, 0, Math.PI * 2)
-          context.fillStyle = `rgba(146, 151, 161, ${0.12 + proximity * 0.2})`
+          context.fillStyle = `rgba(${dotRgb}, ${(isLight ? 0.16 : 0.12) + proximity * 0.2})`
           context.fill()
         }
       }
