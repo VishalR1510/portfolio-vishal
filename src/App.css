@@ -145,18 +145,46 @@
 
 /* Capabilities */
 .capabilities { padding-top:170px;padding-bottom:170px; }
-.skill-grid { display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border); }
-.skill-category { grid-column:span 4;min-height:280px;padding:24px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:.2s ease; }
-.skill-category:nth-child(1),.skill-category:nth-child(5) { grid-column:span 5; }
-.skill-category:nth-child(2),.skill-category:nth-child(6) { grid-column:span 7; }
-.skill-category:nth-child(3),.skill-category:nth-child(4) { grid-column:span 6; }
-.skill-category:nth-child(7) { grid-column:span 12;min-height:220px; }
-.skill-category:hover { background:rgba(57,133,255,.035); }
-.skill-heading { display:flex;justify-content:space-between;align-items:flex-start; }
-.skill-heading span { color:var(--blue);font:10px var(--font-mono); }
-.skill-heading h3 { max-width:220px;margin:0;text-align:right;font-size:24px;line-height:1.05; }
-.skill-category ul { display:grid;grid-template-columns:1fr 1fr;margin:52px 0 32px;padding:0;list-style:none;gap:8px;color:var(--chalk);font:13px var(--font-mono); }
-.skill-category p { margin:0;color:var(--muted);font:9px var(--font-mono);text-transform:uppercase; }
+.capabilities-header { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);align-items:end;gap:28px 48px;padding-bottom:48px;border-bottom:1px solid var(--border); }
+.capabilities-kicker { grid-column:1/-1;display:flex;gap:14px;color:var(--muted);font:10px var(--font-mono);letter-spacing:.08em; }
+.capabilities-kicker span:first-child { color:var(--blue); }
+.capabilities-intro { grid-column:2;grid-row:2;margin:0 0 4px;max-width:390px;color:var(--muted);font-size:clamp(15px,1.3vw,18px);line-height:1.65; }
+.capabilities-title { grid-column:1;grid-row:2;margin:0;font-size:clamp(48px,7.2vw,104px);font-weight:600;line-height:.86;letter-spacing:-.075em;text-transform:uppercase; }
+.capabilities-title-line { display:block;overflow:hidden;padding-bottom:.08em; }
+.capabilities-title-line > span { display:block;will-change:transform,clip-path; }
+.skill-grid { display:flex;flex-direction:column; }
+.skill-category { position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);padding:30px 0 34px;border-bottom:1px solid var(--border);transition:opacity .3s ease,padding .35s ease; }
+.skill-category:nth-child(3n+2) { grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+.skill-category:nth-child(3n+2) .skill-category__content { grid-column:1;grid-row:1; }
+.skill-category:nth-child(3n+2) .skill-category__top { grid-column:2;grid-row:1; }
+.skill-category__top { display:grid;grid-template-columns:38px minmax(0,1fr);align-content:start;gap:14px; }
+.skill-category__number { padding-top:8px;color:var(--blue);font:10px var(--font-mono); }
+.skill-category__toggle { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%;padding:0;border:0;background:transparent;text-align:left; }
+.skill-category__title { max-width:540px;font-size:clamp(25px,3vw,42px);font-weight:500;line-height:1.05;letter-spacing:-.045em;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s ease; }
+.skill-category__toggle-status { flex:none;padding-top:9px;color:var(--muted);font:9px var(--font-mono);letter-spacing:.08em;opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .25s ease,color .25s ease; }
+.skill-category__content { min-width:0; }
+.capabilities-skills { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0;padding:0;list-style:none;color:var(--muted);font:13px/1.5 var(--font-mono);transition:color .3s ease; }
+.capabilities-skills li { padding:7px 0;border-bottom:1px solid rgba(48,52,61,.65); }
+.capabilities-skills li:nth-last-child(-n+2) { border-bottom:0; }
+.capabilities-divider { position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--border);transform:scaleX(0);transform-origin:left center;pointer-events:none; }
+.skill-category::before { position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--blue);content:'';transform:scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+.category-projects { display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .35s ease,opacity .25s ease,visibility .25s ease; }
+.category-projects__inner { min-height:0;overflow:hidden; }
+.category-projects__inner > span { display:block;margin-top:22px;color:var(--blue);font:9px var(--font-mono);letter-spacing:.08em; }
+.category-projects ul { display:flex;flex-wrap:wrap;gap:8px 20px;margin:9px 0 0;padding:0;list-style:none;color:var(--muted);font:11px/1.5 var(--font-mono); }
+.skill-category.is-hovered .skill-category__title,.skill-category.is-expanded .skill-category__title { color:var(--chalk);transform:translateX(5px); }
+.skill-category.is-hovered .skill-category__toggle-status,.skill-category.is-expanded .skill-category__toggle-status { color:var(--blue);opacity:1;transform:translateX(0); }
+.skill-category.is-hovered::before,.skill-category.is-expanded::before { transform:scaleX(1); }
+.skill-category.is-hovered .capabilities-skills,.skill-category.is-expanded .capabilities-skills { color:var(--chalk); }
+.skill-category.is-hovered .category-projects,.skill-category.is-expanded .category-projects { grid-template-rows:1fr;opacity:1;visibility:visible; }
+.skill-category.is-expanded { padding-block:40px 44px; }
+.skill-category.is-expanded .capabilities-skills { font-size:15px; }
+.skill-category.is-expanded .capabilities-skills li { padding-block:10px; }
+.skill-category__toggle:focus-visible { outline:1px solid var(--blue);outline-offset:6px; }
+.has-engaged-category .skill-category:not(.is-hovered):not(.is-expanded) { opacity:.58; }
+@media (hover:hover) and (pointer:fine) {
+  .skill-category:hover::before { transform:scaleX(1); }
+}
 
 /* Experience */
 .experience { padding-top:170px;padding-bottom:170px; }
@@ -223,8 +251,7 @@
   .note-expanded-meta { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .notes-header h2 { font-size:clamp(42px,6.5vw,58px); }
   .notes-header p { margin-top:14px; }
-  .skill-category,.skill-category:nth-child(n) { grid-column:span 6; }
-  .skill-category:nth-child(7) { grid-column:span 12; }
+  .skill-category { gap:28px; }
   .timeline { margin-left:8%; }
   .about-grid { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
   .portrait-placeholder { height:clamp(420px,60vw,540px); }
@@ -278,8 +305,18 @@
   .note-expanded-body p { font-size:16px; }
   .note-expanded-meta { grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px; }
   .note-expanded-link { width:100%;justify-content:space-between; }
-  .skill-grid { display:block; }
-  .skill-category,.skill-category:nth-child(n) { min-height:240px; }
+  .capabilities-header { grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:34px; }
+  .capabilities-kicker { grid-column:1; }
+  .capabilities-title { grid-column:1;grid-row:auto;font-size:clamp(42px,11vw,72px); }
+  .capabilities-intro { grid-column:1;grid-row:auto;max-width:42ch;font-size:15px; }
+  .skill-grid { display:flex; }
+  .skill-category,.skill-category:nth-child(n) { grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 0 28px; }
+  .skill-category__top,.skill-category:nth-child(n) .skill-category__top { grid-column:1;grid-row:auto; }
+  .skill-category__content,.skill-category:nth-child(n) .skill-category__content { grid-column:1;grid-row:auto;padding-left:46px; }
+  .skill-category__title { font-size:clamp(22px,6.2vw,30px); }
+  .capabilities-skills { gap:0 16px;font-size:11px; }
+  .skill-category.is-expanded { padding-block:30px 34px; }
+  .skill-category.is-expanded .capabilities-skills { font-size:13px; }
   .timeline { margin-left:20px; }
   .timeline-entry { grid-template-columns:1fr;min-height:260px; }
   .timeline-marker { left:-41px; }
@@ -303,8 +340,10 @@
 }
 
 @media (max-width: 380px) {
-  .skill-category ul { grid-template-columns:1fr; }
-  .skill-category { padding:20px; }
+  .capabilities-skills { grid-template-columns:1fr; }
+  .capabilities-skills li:nth-last-child(2) { border-bottom:1px solid rgba(48,52,61,.65); }
+  .capabilities-skills li:last-child { border-bottom:0; }
+  .skill-category { padding:20px 0 24px; }
   .footer { padding-inline:20px; }
   .footer-links { gap:12px; }
 }
