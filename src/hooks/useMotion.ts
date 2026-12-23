@@ -5,12 +5,29 @@ import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
+let activeLenis: Lenis | null = null
+
+export function scrollToElement(element: HTMLElement) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    element.scrollIntoView({ behavior: 'auto', block: 'center' })
+    return
+  }
+
+  if (activeLenis) {
+    activeLenis.scrollTo(element, { offset: -window.innerHeight * 0.4, duration: 0.85 })
+    return
+  }
+
+  element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
 export function useMotion() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
 
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true })
+    activeLenis = lenis
     lenis.on('scroll', ScrollTrigger.update)
     const raf = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(raf)
@@ -48,6 +65,7 @@ export function useMotion() {
       lenis.off('scroll', ScrollTrigger.update)
       gsap.ticker.remove(raf)
       lenis.destroy()
+      if (activeLenis === lenis) activeLenis = null
     }
   }, [])
 }
