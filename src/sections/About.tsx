@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { profile } from '../data/profile'
 import { education } from '../data/experience'
 import { projects } from '../data/projects'
