@@ -45,7 +45,7 @@ export const projects: Project[] = [
       technologies: ['TypeScript', 'React', 'Node.js', 'Document Templates'],
       implementation: 'The planned implementation separates schemas, templates and export concerns.',
       challenges: 'Template versioning and preserving predictable output across document formats.',
-      outcome: 'Add measurable outcomes here only if they are based on real usage data.',
+      outcome: 'Add measurable outcomes here only if they are based on real usage data.'
     },
   },
   {
